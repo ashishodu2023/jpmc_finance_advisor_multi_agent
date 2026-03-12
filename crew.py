@@ -3,7 +3,9 @@ from crewai.project import CrewBase, agent, task, crew
 
 from tools.internet_tools import internet_tool
 from tools.knowledge_tools import FinancialKnowledgeTool
-
+from tools.yahoo_finance_tool import YahooFinanceTool
+from tools.market_news_tool import MarketNewsTool
+from tools.risk_assessment_tool import RiskAssessmentTool
 
 @CrewBase
 class InvestmentCrew():
@@ -30,10 +32,16 @@ class InvestmentCrew():
     @agent
     def analyst(self) -> Agent:
         return Agent(
-            config=self.agents_config["analyst_agent"],
-            tools=[internet_tool, FinancialKnowledgeTool()],
-            verbose=True
-        )
+        config=self.agents_config["analyst_agent"],
+        tools=[
+            internet_tool,
+            FinancialKnowledgeTool(),
+            YahooFinanceTool(),
+            MarketNewsTool(),
+            RiskAssessmentTool()
+        ],
+        verbose=True
+    )
 
     # -------- Tasks --------
 

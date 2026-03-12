@@ -31,5 +31,7 @@ provide_advice:
     Combine the client profile and analyst research to generate
     a personalized investment strategy including portfolio
     allocation and justification.
+    Produce a portfolio recommendation in JSON format including
+    portfolio_allocation percentages and reasoning.
   expected_output: Final investment recommendation for the client
   agent: advisor
