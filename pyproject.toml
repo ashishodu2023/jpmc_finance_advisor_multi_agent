@@ -8,4 +8,9 @@ dependencies = [
     "crewai>=1.10.1",
     "crewai-tools>=1.10.1",
     "dotenv>=0.9.9",
+    "faiss-cpu>=1.13.2",
+    "feedparser>=6.0.12",
+    "pydantic>=2.11.10",
+    "python-dotenv>=1.1.1",
+    "yfinance>=1.2.0",
 ]
