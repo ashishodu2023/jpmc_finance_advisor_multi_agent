@@ -1,0 +1,11 @@
+[project]
+name = "jpmc-finanace-agents"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "crewai>=1.10.1",
+    "crewai-tools>=1.10.1",
+    "dotenv>=0.9.9",
+]

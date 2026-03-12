@@ -1,0 +1,35 @@
+generate_client_profile:
+  description: >
+    Generate a detailed client financial profile including:
+    - age
+    - risk tolerance
+    - total assets
+    - current investments
+    - financial goals (retirement, wealth growth, etc.)
+  expected_output: Structured client financial profile
+  agent: client
+
+advisor_planning:
+  description: >
+    Review the client's financial profile and determine what
+    investment research is required. Define specific questions
+    and analysis requests for the analyst agent.
+  expected_output: Research plan and questions for the analyst
+  agent: advisor
+
+research_investments:
+  description: >
+    Using the advisor's research plan, analyze financial markets
+    and identify suitable investment opportunities. Use internet
+    sources and the financial knowledge base.
+  expected_output: Market research report including risks,
+                   trends, and recommended asset classes
+  agent: analyst
+
+provide_advice:
+  description: >
+    Combine the client profile and analyst research to generate
+    a personalized investment strategy including portfolio
+    allocation and justification.
+  expected_output: Final investment recommendation for the client
+  agent: advisor
