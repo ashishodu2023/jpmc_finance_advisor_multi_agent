@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JPMC Finance Advisor – Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem;
+      min-height: 100vh;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #0f1419;
+      color: #e6edf3;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+      color: #fff;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: #8b949e;
+      margin-bottom: 2rem;
+    }
+    .diagram-section {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .diagram-section h2 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #8b949e;
+      margin: 0 0 1rem 0;
+    }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+      background: transparent;
+    }
+    .mermaid svg {
+      max-width: 100%;
+    }
+    .legend {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #30363d;
+      font-size: 0.875rem;
+      color: #8b949e;
+    }
+    .legend strong { color: #e6edf3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Finance Advisor Multi-Agent Architecture</h1>
+    <p class="subtitle">JPMC – Hierarchical crew with shared memory</p>
+
+    <div class="diagram-section">
+      <h2>Agent roles & communication</h2>
+      <div class="mermaid">
+flowchart TB
+  subgraph crew["Crew (hierarchical)"]
+    subgraph agents["Agents"]
+      Client["Client Agent\nSimulated client\n(profile: age, risk, assets, goals)"]
+      Advisor["Advisor Agent\n(Manager)\nOnly agent that interacts with\nboth Client and Analyst"]
+      Analyst["Analyst Agent\nResearch: market data,\nknowledge, news, risk"]
+    end
+  end
+
+  Client <-->|delegates / receives| Advisor
+  Analyst <-->|delegates / receives| Advisor
+
+  Memory["Shared memory\n(store & recall context)"]
+  Advisor <--> Memory
+      </div>
+      <p class="legend"><strong>Note:</strong> Advisor is the manager; Client and Analyst do not talk to each other. Memory is shared across the crew.</p>
+    </div>
+
+    <div class="diagram-section">
+      <h2>Task flow (sequence)</h2>
+      <div class="mermaid">
+flowchart LR
+  T1["1. Generate\nclient profile"]
+  T2["2. Advisor\nplanning"]
+  T3["3. Research\ninvestments"]
+  T4["4. Provide\nadvice"]
+
+  T1 --> T2 --> T3 --> T4
+
+  Client2["Client"]
+  Advisor2["Advisor"]
+  Analyst2["Analyst"]
+  T1 -.-> Client2
+  T2 -.-> Advisor2
+  T3 -.-> Analyst2
+  T4 -.-> Advisor2
+      </div>
+      <p class="legend"><strong>Order:</strong> Client profile → Advisor defines research plan → Analyst runs research → Advisor synthesizes final recommendation.</p>
+    </div>
+
+    <div class="diagram-section">
+      <h2>Analyst tools</h2>
+      <div class="mermaid">
+flowchart LR
+  Analyst["Analyst Agent"]
+  T1[Web search\nSerper]
+  T2[Financial\nknowledge base]
+  T3[Yahoo Finance]
+  T4[Market news]
+  T5[Risk assessment]
+
+  Analyst --> T1 & T2 & T3 & T4 & T5
+      </div>
+      <p class="legend"><strong>Tools:</strong> Internet (optional), in-app knowledge store, Yahoo Finance, RSS news, age/risk-based allocation guidance.</p>
+    </div>
+
+    <div class="diagram-section">
+      <h2>End-to-end data flow</h2>
+      <div class="mermaid">
+flowchart TB
+  A[Client: financial profile] --> B[Advisor: research plan]
+  B --> C[Analyst: market research report]
+  C --> D[Advisor: final recommendation]
+  D --> E[JSON: portfolio_allocation + reasoning]
+
+  subgraph output["Output"]
+    E
+  end
+      </div>
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        primaryColor: '#238636',
+        primaryTextColor: '#e6edf3',
+        primaryBorderColor: '#3fb950',
+        lineColor: '#8b949e',
+        secondaryColor: '#1f6feb',
+        tertiaryColor: '#161b22',
+        background: '#161b22',
+        mainBkg: '#21262d',
+        nodeBorder: '#30363d',
+        clusterBkg: '#21262d',
+        clusterBorder: '#30363d',
+        titleColor: '#e6edf3',
+        edgeLabelBackground: '#21262d',
+        nodeTextColor: '#e6edf3',
+        fontFamily: 'DM Sans, system-ui, sans-serif'
+      },
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis'
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,37 +1,51 @@
+# Task definitions: order matters. Flow is profile -> advisor planning -> analyst research -> final advice.
+
 generate_client_profile:
   description: >
-    Generate a detailed client financial profile including:
-    - age
-    - risk tolerance
-    - total assets
-    - current investments
-    - financial goals (retirement, wealth growth, etc.)
-  expected_output: Structured client financial profile
+    Generate a single, realistic client financial profile. Include:
+    - age (one specific number, e.g. 28, 34, 47, 58—pick one that fits the profile, do not default to 45)
+    - risk aversion or risk tolerance (e.g. conservative, moderate, aggressive)
+    - total investable assets (approximate amount)
+    - current investments (e.g. 401k, IRA, taxable, or "none")
+    - financial goals (e.g. retirement at 65, down payment, wealth growth)
+    Output a structured profile that the advisor can use to plan research and advice.
+  expected_output: Structured client financial profile with age, risk, assets, investments, and goals.
   agent: client
 
 advisor_planning:
   description: >
-    Review the client's financial profile and determine what
-    investment research is required. Define specific questions
-    and analysis requests for the analyst agent.
-  expected_output: Research plan and questions for the analyst
+    Using the client's financial profile, decide what research the analyst must perform.
+    Define specific questions and tasks for the analyst, e.g.:
+    - Which asset classes or tickers to look up (e.g. SPY, bond ETFs, sector ETFs).
+    - What market or risk context is needed (news, P/E, diversification concepts).
+    - Any risk-assessment inputs (client age, risk tolerance) for allocation guidance.
+    Output a clear research plan and list of questions/requests for the analyst.
+  expected_output: Research plan and concrete questions/requests for the analyst agent.
   agent: advisor
 
 research_investments:
   description: >
-    Using the advisor's research plan, analyze financial markets
-    and identify suitable investment opportunities. Use internet
-    sources and the financial knowledge base.
-  expected_output: Market research report including risks,
-                   trends, and recommended asset classes
+    Execute the advisor's research plan. Use your tools as needed:
+    - Yahoo Finance for ticker data (price, sector, P/E, 52w range, volume).
+    - Market News for recent headlines.
+    - Financial Knowledge Base for concepts (diversification, asset allocation, ETF, bonds, etc.).
+    - Web search if available for additional context.
+    - Risk Assessment for age- and risk-based allocation guidance.
+    Produce a concise market research report with data and insights the advisor can use
+    to justify the final portfolio recommendation.
+  expected_output: Market research report with data, risks, and recommended asset classes or products.
   agent: analyst
 
 provide_advice:
   description: >
-    Combine the client profile and analyst research to generate
-    a personalized investment strategy including portfolio
-    allocation and justification.
-    Produce a portfolio recommendation in JSON format including
-    portfolio_allocation percentages and reasoning.
-  expected_output: Final investment recommendation for the client
+    Synthesize the client profile and the analyst's research into a final recommendation.
+    Output must include:
+    1. A short summary for the client.
+    2. A JSON object with exactly these fields (so it can be validated):
+       - client_age (number)—must be the exact age from the client's profile above; do not use 45 or any default
+       - risk_level (string, e.g. "moderate")
+       - portfolio_allocation (object: asset class or category -> percentage, e.g. {"equities": 60, "bonds": 30, "cash": 10})
+       - reasoning (string, 2-4 sentences)
+    Ensure portfolio_allocation percentages sum to 100. Do not promise returns or guarantee outcomes.
+  expected_output: Final investment recommendation including a valid JSON block with client_age, risk_level, portfolio_allocation, and reasoning.
   agent: advisor

@@ -17,31 +17,24 @@ class InvestmentCrew():
 
     @agent
     def client(self) -> Agent:
-        return Agent(
-            config=self.agents_config["client_agent"],
-            verbose=True
-        )
+        return Agent(config=self.agents_config["client_agent"])
 
     @agent
     def advisor(self) -> Agent:
-        return Agent(
-            config=self.agents_config["advisor_agent"],
-            verbose=True
-        )
+        return Agent(config=self.agents_config["advisor_agent"])
 
     @agent
     def analyst(self) -> Agent:
         return Agent(
-        config=self.agents_config["analyst_agent"],
-        tools=[
-            internet_tool,
-            FinancialKnowledgeTool(),
-            YahooFinanceTool(),
-            MarketNewsTool(),
-            RiskAssessmentTool()
-        ],
-        verbose=True
-    )
+            config=self.agents_config["analyst_agent"],
+            tools=[
+                internet_tool,
+                FinancialKnowledgeTool(),
+                YahooFinanceTool(),
+                MarketNewsTool(),
+                RiskAssessmentTool()
+            ],
+        )
 
     # -------- Tasks --------
 
@@ -74,12 +67,12 @@ class InvestmentCrew():
     @crew
     def crew(self) -> Crew:
         return Crew(
-        agents=[
-            self.client(),
-            self.analyst()
-        ],
-        tasks=self.tasks,
-        manager_agent=self.advisor(),
-        process=Process.hierarchical,
-        verbose=True
-    )   
+            agents=[
+                self.client(),
+                self.analyst()
+            ],
+            tasks=self.tasks,
+            manager_agent=self.advisor(),
+            process=Process.hierarchical,
+            memory=True,
+        )   
